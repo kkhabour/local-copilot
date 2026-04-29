@@ -1,0 +1,94 @@
+{
+  "name": "gemma-completion",
+  "displayName": "Gemma Code Completion",
+  "description": "Local AI code completions powered by Gemma 4 via Ollama — no cloud, no API key",
+  "version": "0.1.0",
+  "publisher": "you",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other", "Machine Learning"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Gemma Completion",
+      "properties": {
+        "gemmaCompletion.serverUrl": {
+          "type": "string",
+          "default": "http://localhost:3100",
+          "description": "URL of your local Gemma completion server"
+        },
+        "gemmaCompletion.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable inline completions"
+        },
+        "gemmaCompletion.debounceMs": {
+          "type": "number",
+          "default": 600,
+          "description": "Delay (ms) before triggering a completion request"
+        },
+        "gemmaCompletion.maxPrefixLines": {
+          "type": "number",
+          "default": 60,
+          "description": "How many lines before cursor to send as context"
+        },
+        "gemmaCompletion.languages": {
+          "type": "array",
+          "default": ["javascript", "typescript", "python", "go", "rust", "java", "cpp", "c", "php", "ruby"],
+          "description": "Languages to activate completions for"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "gemmaCompletion.toggle",
+        "title": "Gemma: Toggle completions on/off"
+      },
+      {
+        "command": "gemmaCompletion.generateCode",
+        "title": "Gemma: Generate code from description"
+      },
+      {
+        "command": "gemmaCompletion.reviewCode",
+        "title": "Gemma: Review selected code"
+      },
+      {
+        "command": "gemmaCompletion.explainCode",
+        "title": "Gemma: Explain selected code"
+      },
+      {
+        "command": "gemmaCompletion.checkServer",
+        "title": "Gemma: Check server status"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "gemmaCompletion.generateCode",
+        "key": "ctrl+shift+g",
+        "mac": "cmd+shift+g"
+      },
+      {
+        "command": "gemmaCompletion.reviewCode",
+        "key": "ctrl+shift+r",
+        "mac": "cmd+shift+r",
+        "when": "editorHasSelection"
+      },
+      {
+        "command": "gemmaCompletion.explainCode",
+        "key": "ctrl+shift+e",
+        "mac": "cmd+shift+e",
+        "when": "editorHasSelection"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "npx @vscode/vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
